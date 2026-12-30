@@ -1,15 +1,18 @@
-# ⚡ Energy Market Intelligence & Forecasting Platform
+# Energy Market Intelligence & Forecasting Platform
 
 An end-to-end **Python + SQL + machine-learning energy analytics project** that turns public energy data into validated analytical datasets, model comparisons, forecasts, and interactive dashboards.
 
 **Workflow:** `Collect → Clean → Validate → Analyse → Forecast → Communicate`
 
-> Portfolio project using public data. No proprietary company data is used.
+> Research and learning project using public data. MIT-licensed code; upstream datasets retain their own terms.
+
+[Run the dashboard locally](#run-locally) · [See model results](#verified-local-run) · [Data methodology](#methodology) · [Contribute](CONTRIBUTING.md)
+
+**A reproducible experiment:** the documented India electricity-demand run compared a last-value baseline, Linear Regression and Random Forest with four chronological validation folds. Linear Regression had the lowest mean MAE (63.37 TWh versus 200.72 TWh for the baseline). These are historical validation errors, not accuracy percentages or future guarantees.
+
+![Energy market analytics dashboard from the documented local run](docs/images/dashboard-overview.png)
 
 ## Dashboard
-
-### Market Overview
-![Market Overview](docs/images/dashboard-overview.png)
 
 ### Energy Mix
 ![Energy Mix](docs/images/energy-mix.png)
@@ -130,11 +133,17 @@ energy-market-intelligence/
 
 ## Run locally
 
-### 1. Create a virtual environment
+### 1. Clone and activate a virtual environment
+
+From a terminal with Python and Git installed:
 
 ```bash
+git clone https://github.com/YuvarajRaghavann/energy-market-intelligence.git
+cd energy-market-intelligence
 python -m venv .venv
 ```
+
+Activate it on macOS/Linux with `source .venv/bin/activate`, or on Windows PowerShell with `.\.venv\Scripts\Activate.ps1`.
 
 ### 2. Install dependencies
 
@@ -143,6 +152,8 @@ pip install -r requirements.txt
 ```
 
 ### 3. Run the pipeline
+
+The first run downloads the public OWID dataset. Internet access is required, and the upstream data may have changed since the documented run. No database or API key is required for this local workflow.
 
 ```bash
 python -m src.pipeline --country "India" --indicator electricity_demand --horizon 3
@@ -245,6 +256,8 @@ docs/interview_guide.md
 
 Review the current licensing and attribution requirements for OWID and the underlying third-party data sources before redistributing source data.
 
-## Repository
+## Feedback and contributions
 
-https://github.com/YuvarajRaghavann/energy-market-intelligence
+If you reproduce the experiment or try the dashboard, I'd welcome feedback on data quality, evaluation, or usability through [GitHub Issues](https://github.com/YuvarajRaghavann/energy-market-intelligence/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for focused starter tasks and how to report a reproducibility problem.
+
+The code is available under the [MIT License](LICENSE).
